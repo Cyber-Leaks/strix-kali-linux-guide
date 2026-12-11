@@ -1,0 +1,36 @@
+Go to (https://github.com/usestrix/strix)
+open kali linux terminal
+type "git clone https://github.com/usestrix/strix.git"
+cd strix
+strix -t "your domain name"
+It requires docker
+which dockerd
+dpkg -l | grep -i docker
+sudo apt update && sudo apt install -y docker.io
+sudo apt remove --purge docker.io -y && sudo apt install -y docker.io
+curl -fsSL https://get.docker.com | sudo sh
+sudo systemctl daemon-reload
+sudo systemctl enable --now docker
+sudo systemctl status docker
+docker info
+sudo usermod -aG docker $USER
+then restart your kali linux
+open terminal
+cd strix
+docker info
+# Install Strix
+curl -sSL https://strix.ai/install | bash
+
+# Configure your AI provider
+export STRIX_LLM="vercel_ai_gateway/zai/glm-5.3"   # Vercel AI Gateway
+# export STRIX_LLM="openrouter/z-ai/glm-5.3"       # OpenRouter
+export LLM_API_KEY="your-api-key"
+
+# Run your first security assessment
+strix --target ./app-directory
+strix -t "your domain name"
+
+export STRIX_LLM="your api key provider model"
+export LLM_API_KEY="your-api-key"
+go to google ai studio create a new api key and paste that in the above command hit enter
+strix -t your targeted domain"
